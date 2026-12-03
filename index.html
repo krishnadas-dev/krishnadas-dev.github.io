@@ -99,6 +99,26 @@ h2::after{content:"";display:block;width:60px;height:5px;background:var(--sun);m
 .btn.fill{animation:rise .8s 2.45s backwards,pulse 2s 3.3s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 16px transparent}}
 @media (prefers-reduced-motion:reduce){#sky{display:none}.hero *,.stage::before,.stage::after,.eye{animation:none!important}}
+
+/* sticky tabs */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;flex-wrap:nowrap;justify-content:center;gap:4px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{flex:none;padding:6px 12px;border-radius:5px;font-size:.95rem;transition:background .25s,color .25s}
+nav a.on{background:var(--accent);color:var(--on)}
+section{scroll-margin-top:64px}
+article{scroll-margin-top:76px}
+@media (max-width:420px){nav{justify-content:flex-start;gap:0}nav a{padding:6px 8px;font-size:.85rem}}
+
+/* floating glass tab bar */
+nav{top:calc(env(safe-area-inset-top,0px) + 10px);width:fit-content;max-width:100%;margin-inline:auto;padding:6px;gap:2px;justify-content:flex-start;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 10px 30px rgba(20,33,61,.18);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{position:relative;z-index:1;border-radius:999px;padding:8px 18px;color:var(--muted);font-weight:600;line-height:1.4}
+nav a:hover{color:var(--accent)}
+nav a.on{background:transparent;color:#fff}
+#pill{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:999px;background:linear-gradient(120deg,#1f4e9c,#6a45c9);box-shadow:0 4px 14px rgba(80,70,200,.45);transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .45s}
+section{scroll-margin-top:84px}article{scroll-margin-top:96px}
+@media (max-width:480px){nav a{padding:7px 10px;font-size:.82rem}}
+@media (max-width:400px){nav a{padding:7px 7px;font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){#pill{transition:none}}
 </style>
 </head>
 <body>
@@ -106,7 +126,7 @@ h2::after{content:"";display:block;width:60px;height:5px;background:var(--sun);m
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="prog"></div>
 <div class="wrap">
-<nav><a href="#work">Apps</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#top" class="on">Home</a><a href="#work">Apps</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <header class="hero">
 <div>
 <h1>Krishnadas V K</h1>
@@ -197,6 +217,31 @@ document.querySelectorAll('article,.job,.skills .chips li,#contact .row').forEac
 })();
 </script>
 
+<script>
+/* highlight the tab for the section on screen */
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('nav a'));
+var picked=null;
+function mark(){
+  var cur=0;
+  tabs.forEach(function(a,i){var s=i&&document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<=innerHeight*0.4)cur=i});
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=tabs.length-1;
+  if(picked!==null)cur=picked;
+  tabs.forEach(function(a,i){a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+}
+tabs.forEach(function(a,i){a.addEventListener('click',function(){picked=i;mark()})});
+['wheel','touchstart','keydown','mousedown'].forEach(function(n){addEventListener(n,function(e){if(!e.target.closest||!e.target.closest('nav'))picked=null},{passive:true})});
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+})();
+</script>
+<script>
+/* sliding highlight behind the active tab */
+(function(){
+var nav=document.querySelector('nav'),pill=document.createElement('span');pill.id='pill';pill.setAttribute('aria-hidden','true');nav.appendChild(pill);
+function move(){var a=nav.querySelector('a.on');if(!a)return;pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+a.offsetLeft+'px)'}
+new MutationObserver(move).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+addEventListener('resize',move);addEventListener('load',move);if(document.fonts)document.fonts.ready.then(move);move();
+})();
+</script>
 </body>
 </html>
-
