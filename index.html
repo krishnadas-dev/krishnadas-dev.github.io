@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Krishnadas V K Animated Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* layout: intro beside a phone launcher of real apps, then app cards, experience, skills, contact */
+:root{--bg:#fff;--card:#fff;--fg:#14213d;--muted:#546078;--line:#dde1e9;--accent:#1f4e9c;--on:#fff;--sun:#c9861a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#161e2c;--fg:#e8ecf4;--muted:#a3adc0;--line:#2a3447;--accent:#8fb4f5;--on:#0f1520;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#161e2c;--fg:#e8ecf4;--muted:#a3adc0;--line:#2a3447;--accent:#8fb4f5;--on:#0f1520;color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,3.5rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.9rem;margin-bottom:20px}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-end;font-weight:500}
+nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:48px}
+.role{font-size:1.25rem;font-weight:600;color:var(--accent);margin:12px 0}
+.lead{max-width:56ch;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:11px 20px;border-radius:5px;border:2px solid var(--accent);text-decoration:none;font-weight:600}
+.btn.fill{background:var(--accent);color:var(--on)}
+.facts{margin:0;border-top:3px solid var(--accent)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600;text-align:right}
+section{padding-block:36px;border-top:1px solid var(--line)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+article:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.top{display:flex;gap:14px;align-items:center}
+.where{color:var(--muted);font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips{column-gap:0}.chips li{font-size:.9rem;color:var(--muted)}.chips li:not(:last-child)::after{content:"·";margin-inline:8px}
+.store{margin-top:auto;font-weight:600}
+.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 24px;margin-bottom:28px}
+.job>p{color:var(--muted);font-variant-numeric:tabular-nums}
+.job ul{margin:8px 0 0;padding-left:18px;max-width:68ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px}
+.skills h3{margin-bottom:10px;font-size:1.05rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;overflow-wrap:anywhere}
+button{font:inherit;font-size:.85rem;background:none;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:2px 12px;cursor:pointer}
+@media (max-width:720px){.hero{grid-template-columns:minmax(0,1fr);padding-block:28px}.job{grid-template-columns:minmax(0,1fr)}}
+
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-content:center;text-align:center;background:var(--bg);font:600 1.1rem ui-monospace,monospace;animation:gone .3s 2s forwards}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.bar{width:220px;height:8px;border:1px solid var(--accent);margin-top:12px}.bar i{display:block;height:100%;background:var(--accent);animation:fill 1.5s ease-in-out both}
+@keyframes fill{from{width:0}to{width:100%}}
+.stage{position:relative;height:340px;display:grid;place-items:center}
+#bot{width:170px;height:270px;border:8px solid var(--fg);border-radius:34px;background:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;cursor:pointer;animation:float 4s ease-in-out infinite;padding:0}
+@keyframes float{50%{transform:translateY(-12px)}}
+.eyes{display:flex;gap:18px}.eye{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.eye i{width:18px;height:18px;border-radius:50%;background:#14213d}
+#say{color:var(--on);font:600 .85rem ui-monospace,monospace}
+.sticker{position:absolute;background:var(--sun);color:#14213d;font-weight:600;padding:5px 12px;border-radius:6px;box-shadow:3px 3px 0 var(--fg);transform:rotate(var(--r))}
+.apps{counter-reset:app}.apps article{counter-increment:app;transition:transform .2s,box-shadow .2s}
+.apps article::before{content:"0" counter(app);font:700 2.2rem ui-monospace,monospace;color:var(--accent)}
+.apps article:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:6px 6px 0 var(--accent)}
+@media (prefers-reduced-motion:reduce){#splash{display:none}#bot,.bar i{animation:none}.apps article{transition:none}}
+
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(0);z-index:15}
+h1{background:linear-gradient(90deg,var(--fg),var(--accent),var(--sun),var(--fg));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+.sticker{animation:bob 3s ease-in-out infinite}
+.sticker:nth-child(even){animation-duration:4.2s;animation-delay:-1s}
+@keyframes bob{50%{translate:0 -14px;rotate:6deg}}
+.marquee{overflow:hidden;background:var(--accent);color:var(--on);padding-block:12px;font:700 1.2rem ui-monospace,monospace;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 18s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.count{display:flex;flex-wrap:wrap;justify-content:space-around;gap:20px;padding-block:28px;text-align:center}
+.count b{display:block;font-size:3rem;color:var(--accent);font-variant-numeric:tabular-nums}
+h2::after{content:"";display:block;width:60px;height:5px;background:var(--sun);margin-top:8px;animation:grow 1.8s ease-in-out infinite alternate}
+@keyframes grow{to{width:130px}}
+.bit{position:fixed;width:9px;height:14px;pointer-events:none;z-index:16}
+@media (prefers-reduced-motion:reduce){h1,.sticker,.marquee div,h2::after{animation:none}}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.wrap{position:relative;z-index:1;overflow-x:clip}
+.hero>div:first-child>*{animation:rise .8s 2s cubic-bezier(.2,.8,.2,1) backwards}
+.hero>div:first-child>:nth-child(2){animation-delay:2.15s}.hero>div:first-child>:nth-child(3){animation-delay:2.3s}.hero>div:first-child>:nth-child(4){animation-delay:2.45s}
+.hero>div:first-child>h1{animation:rise .8s 2s backwards,shine 6s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.stage::before,.stage::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:2px dashed var(--accent);animation:spin 20s linear infinite;pointer-events:none}
+.stage::after{width:320px;height:320px;border-color:var(--sun);animation-duration:32s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bot{position:relative;z-index:1}.sticker{z-index:2}
+.eye{animation:blink 4s infinite}@keyframes blink{0%,92%,100%{scale:1}95%{scale:1 .1}}
+.btn.fill{animation:rise .8s 2.45s backwards,pulse 2s 3.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 16px transparent}}
+@media (prefers-reduced-motion:reduce){#sky{display:none}.hero *,.stage::before,.stage::after,.eye{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">building your app...<div class="bar"><i></i></div></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="prog"></div>
+<div class="wrap">
+<nav><a href="#work">Apps</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<header class="hero">
+<div>
+<h1>Krishnadas V K</h1>
+<p class="role">Flutter Developer</p>
+<p class="lead">I have built and shipped 10+ cross-platform apps to Google Play for businesses in the UAE, Qatar and Saudi Arabia, across retail, real estate, home services and logistics. I take features from architecture through to Play Store release.</p>
+<div class="actions"><a class="btn fill" href="#work">View my apps</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<div class="stage"><span class="sticker" style="top:12px;left:4%;--r:-8deg">Flutter</span><span class="sticker" style="top:30px;right:4%;--r:7deg">Dart</span><span class="sticker" style="top:150px;left:0;--r:5deg">BLoC</span><span class="sticker" style="top:180px;right:0;--r:-6deg">Firebase</span><span class="sticker" style="bottom:6px;left:8%;--r:-4deg">REST APIs</span><span class="sticker" style="bottom:14px;right:10%;--r:8deg">SQLite</span><button id="bot" aria-label="Tap the phone bot"><span class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span id="say" aria-live="polite">tap me</span></button></div>
+</header>
+<main>
+<div class="count"><p><b data-n="5">5</b>years (and more)</p><p><b data-n="10">10</b>apps and counting</p><p><b data-n="3">3</b>GCC countries</p></div>
+
+<section id="work"><h2>Featured apps</h2><div class="apps"><article id="hashim"><div><p class="where">UAE · Retail</p><h3>Hashim Rewards</h3></div><p>Loyalty and rewards app for a UAE hypermarket chain.</p><ul class="chips"><li>Digital card scan</li><li>Points tracking</li><li>Offers</li></ul><a class="store" href="https://play.google.com/store/apps/details?id=com.azinova.loyaltyapp" target="_blank" rel="noopener">View on Google Play</a></article>
+<article id="broker"><div><p class="where">Qatar · Real estate</p><h3>Vacant List Broker</h3></div><p>CRM for property brokers in Qatar.</p><ul class="chips"><li>Listing management</li><li>Enquiry tracking</li><li>PDF comparison sharing</li></ul><a class="store" href="https://play.google.com/store/apps/details?id=com.tivoox.brokerapp2" target="_blank" rel="noopener">View on Google Play</a></article>
+<article id="service"><div><p class="where">UAE · Home services</p><h3>Service Master</h3></div><p>On-demand home cleaning and maintenance booking for Dubai.</p><ul class="chips"><li>Service booking</li></ul><a class="store" href="https://play.google.com/store/apps/details?id=com.emaid.servicemaster" target="_blank" rel="noopener">View on Google Play</a></article>
+<article id="hygiene"><div><p class="where">UAE · Home services</p><h3>Solutions Hygiene</h3></div><p>Cleaning services booking for customers in Abu Dhabi.</p><ul class="chips"><li>Booking</li><li>Flexible scheduling</li></ul><a class="store" href="https://play.google.com/store/apps/details?id=com.emaid.solutionsHygiene" target="_blank" rel="noopener">View on Google Play</a></article>
+<article id="nelt"><div><p class="where">Saudi Arabia · Fuel distribution</p><h3>NELT</h3></div><p>App for a Saudi fuel distribution company.</p><ul class="chips"><li>Station locator</li><li>Customer services</li></ul><a class="store" href="https://play.google.com/store/apps/details?id=com.nelt.ksa" target="_blank" rel="noopener">View on Google Play</a></article>
+<article id="pos"><div><p class="where">Restaurant</p><h3>Mogao Restaurant POS</h3></div><p>Point-of-sale app for restaurant billing.</p><ul class="chips"><li>Multi-payment checkout</li><li>Sunmi printer</li><li>Kitchen order tickets</li><li>Happy-hour pricing</li></ul></article>
+<article id="reserve"><div><p class="where">Restaurant</p><h3>Mogao Reservation</h3></div><p>Lets restaurant customers book and manage seating in advance.</p><ul class="chips"><li>Table reservation</li><li>Booking management</li></ul></article>
+</div></section>
+<section id="experience"><h2>Experience</h2>
+<div class="job"><p>2023 – 2026</p><div><h3>Flutter Developer</h3><p>Azinova Technologies, Trivandrum</p><ul>
+<li>Designed and shipped 8 production Flutter apps for clients in three GCC countries.</li>
+<li>Structured app-wide state management with BLoC and Provider, reducing state-related bugs during feature rollouts.</li>
+<li>Integrated Firebase (Remote Config, push notifications) and REST APIs for real-time sync, booking and listing flows.</li>
+<li>Worked with designers and backend engineers from wireframe to publish, cutting production bugs by 20%.</li></ul></div></div>
+<div class="job"><p>2020 – 2023</p><div><h3>Application Support and Flutter Developer</h3><p>Exactus India, Ernakulam</p><ul>
+<li>Developed and maintained Flutter logistics apps for 2+ client projects used in daily fleet and delivery work.</li>
+<li>Supported live production apps and cut average issue-resolution time by 30%.</li></ul></div></div>
+<div class="job"><p>2019</p><div><h3>Bachelor of Computer Applications</h3><p>Nehru Arts and Science College, Bharathiar University</p></div></div>
+</section>
+<section id="skills"><h2>Skills</h2><div class="skills">
+<div><h3>App development</h3><ul class="chips"><li>Flutter</li><li>Dart</li><li>UI design</li></ul></div>
+<div><h3>Architecture and state</h3><ul class="chips"><li>Clean architecture</li><li>BLoC / Cubit</li><li>Provider</li><li>GetX</li><li>get_it</li></ul></div>
+<div><h3>Data and services</h3><ul class="chips"><li>REST APIs</li><li>JSON</li><li>Firebase</li><li>SQLite</li><li>Drift</li></ul></div>
+<div><h3>Tools</h3><ul class="chips"><li>Git</li><li>Bitbucket</li><li>Play Store releases</li></ul></div>
+</div></section>
+<section id="contact"><h2>Contact</h2>
+<p>I am open to Flutter developer roles. Ottapalam, Palakkad, Kerala.</p>
+<div class="row"><a href="mailto:v.k.krishnadas3@gmail.com">v.k.krishnadas3@gmail.com</a><button data-copy="v.k.krishnadas3@gmail.com">Copy email</button></div>
+<div class="row"><a href="tel:+918281881802">+91 82818 81802</a><button data-copy="+91 82818 81802">Copy number</button></div>
+<div class="row"><a href="https://www.linkedin.com/in/krishnadas-v-k-13164b237/" target="_blank" rel="noopener">LinkedIn profile</a></div>
+</section>
+</main>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){var t=b.textContent;b.onclick=function(){
+function fail(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, now copy'}
+try{navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=t},1500)},fail)}catch(e){fail()}}});
+</script>
+<script>
+(function(){
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bot=document.getElementById('bot'),say=document.getElementById('say'),n=0;
+var lines=['hot reload!','10+ apps shipped','0 errors found','hire me?'];
+bot.onclick=function(){say.textContent=lines[n++%lines.length];if(!calm)bot.animate([{scale:1},{scale:1.08},{scale:1}],300)};
+addEventListener('pointermove',function(e){document.querySelectorAll('.eye').forEach(function(y){var r=y.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-22,e.clientX-r.left-22);y.firstChild.style.transform='translate('+Math.cos(a)*10+'px,'+Math.sin(a)*10+'px)'})});
+if(!calm&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.animate([{opacity:.2,translate:'0 30px'},{opacity:1,translate:'0 0'}],{duration:500,easing:'ease-out'});o.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.none').forEach(function(x){o.observe(x)})}
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var prog=document.getElementById('prog');
+addEventListener('scroll',function(){var h=document.documentElement;prog.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true});
+var role=document.querySelector('.role'),words=['Flutter Developer','Cross-platform App Builder','UI + API Integrator'],w=0,i=words[0].length,d=-1;
+(function type(){i+=d;role.textContent=words[w].slice(0,i)||'\u00a0';var t=d>0?80:40;if(i<=0){d=1;w=(w+1)%words.length}else if(i>=words[w].length){d=-1;t=1800}setTimeout(type,t)})();
+document.querySelectorAll('.apps article').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.transform='perspective(700px) rotateY('+((e.clientX-r.left)/r.width-.5)*10+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*10+'deg) translateY(-6px)'});
+c.addEventListener('pointerleave',function(){c.style.transform=''})});
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var el=e.target,n=+el.dataset.n,k=0;el.textContent=0;var id=setInterval(function(){el.textContent=++k;if(k>=n)clearInterval(id)},120)})});document.querySelectorAll('[data-n]').forEach(function(x){o.observe(x)})}
+document.getElementById('bot').addEventListener('click',function(){var r=this.getBoundingClientRect(),col=['#f4b740','#1f4e9c','#2bb673','#e5546c'];for(var k=0;k<40;k++){(function(){var p=document.createElement('i');p.className='bit';p.style.background=col[k%4];p.style.left=r.left+r.width/2+'px';p.style.top=r.top+r.height/3+'px';document.body.appendChild(p);p.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.random()*300-150)+'px,'+(Math.random()*300-100)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=function(){p.remove()}})()}});
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('sky'),x=c.getContext('2d'),m={x:-999,y:-999},P=[],W,H;
+function size(){W=c.width=c.clientWidth;H=c.height=c.clientHeight}size();addEventListener('resize',size);
+addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY});
+for(var i=0;i<(W<600?35:80);i++)P.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()-.5,b:Math.random()-.5});
+(function draw(){x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=getComputedStyle(document.body).getPropertyValue('--accent');
+P.forEach(function(p,i){p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H;x.globalAlpha=.7;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();
+P.slice(i+1).concat(m).forEach(function(q){var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.globalAlpha=(1-d/120)*.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}})});requestAnimationFrame(draw)})();
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var t=e.target,i=Array.prototype.indexOf.call(t.parentNode.children,t),from=t.matches('.job')?'-90px 0':(i%2?'90px 40px':'-90px 40px');if(t.matches('.chips li'))from='0 30px';
+t.animate([{opacity:0,translate:from,scale:.85},{opacity:1,translate:'0 0',scale:1}],{duration:800,delay:t.matches('.chips li')?i*90:0,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})})},{threshold:.2});
+document.querySelectorAll('article,.job,.skills .chips li,#contact .row').forEach(function(t){o.observe(t)})}
+})();
+</script>
+
+</body>
+</html>
