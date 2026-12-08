@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App details | Krishnadas V K</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff;--card:#fff;--fg:#14213d;--muted:#546078;--line:#dde1e9;--accent:#1f4e9c;--on:#fff;--sun:#c9861a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#161e2c;--fg:#e8ecf4;--muted:#a3adc0;--line:#2a3447;--accent:#8fb4f5;--on:#0f1520;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#161e2c;--fg:#e8ecf4;--muted:#a3adc0;--line:#2a3447;--accent:#8fb4f5;--on:#0f1520;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:20px 16px 56px}
+a{color:var(--accent)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0}
+h2{margin:36px 0 14px}
+.head{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:28px}
+.icon{width:112px;height:112px;border-radius:26px;overflow:hidden;display:grid;place-items:center;background:var(--accent);color:var(--on);font-size:2rem;font-weight:600}
+.icon img{width:100%;height:100%;object-fit:cover}
+.where{margin:0;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btns a{border:2px solid var(--accent);border-radius:6px;padding:9px 18px;font-weight:600;text-decoration:none}
+#shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+#shots img{height:520px;border-radius:18px;border:1px solid var(--line);scroll-snap-align:start}
+li{margin-bottom:4px}
+.all{display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html#work">&larr; All apps</a>
+<div class="head"><span class="icon" id="icon"></span><div><p class="where" id="where"></p><h1 id="name"></h1></div></div>
+<div class="btns" id="btns"></div>
+<h2>Screenshots</h2>
+<div id="shots" tabindex="0"><p class="where">Loading screenshots...</p></div>
+<h2>About</h2><p id="about"></p>
+<h2>Features</h2><ul id="features"></ul>
+<nav class="all" id="all" aria-label="Other apps"></nav>
+</main>
+<script src="apps.js"></script>
+<script>
+(function(){
+var key=new URLSearchParams(location.search).get('app');
+if(!APPS.hasOwnProperty(key))key=Object.keys(APPS)[0];
+var a=APPS[key];
+function $(i){return document.getElementById(i)}
+function el(tag,text,parent){var e=document.createElement(tag);e.textContent=text;parent.appendChild(e);return e}
+document.title=a.name+' | Krishnadas V K';
+$('name').textContent=a.name;$('where').textContent=a.where;$('about').textContent=a.about;
+a.features.forEach(function(f){el('li',f,$('features'))});
+[['play','Get it on Google Play'],['ios','Download on the App Store']].forEach(function(p){if(a[p[0]]){var l=el('a',p[1],$('btns'));l.href=a[p[0]];l.target='_blank';l.rel='noopener'}});
+Object.keys(APPS).forEach(function(k){if(k!==key)el('a',APPS[k].name,$('all')).href='app.html?app='+k});
+var icon=$('icon');icon.dataset.icon=key;icon.textContent=a.name.charAt(0);
+function show(urls){
+ var box=$('shots');box.textContent='';
+ if(!urls.length){el('p','Screenshots coming soon.',box).className='where';return}
+ urls.forEach(function(u,i){var m=el('img','',box);m.src=u;m.alt=a.name+' screenshot '+(i+1)});
+}
+appleData(key,function(d){
+ loadIcon(icon,d);
+ var found=[],left=8;
+ function next(){if(--left)return;var own=found.filter(Boolean),ph=d&&d.screenshotUrls||[],pad=d&&d.ipadScreenshotUrls||[];show(own.length?own:ph.length?ph:pad)}
+ for(var i=1;i<=8;i++)(function(i){tryImg('images/'+key+'/'+i,function(u){found[i]=u;next()},next)})(i);
+});
+})();
+</script>
+</body>
+</html>
