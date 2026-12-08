@@ -86,6 +86,7 @@ var APPS={
    "Cash, card and Apple Pay",
    "Offers"
   ],
+  "play": "https://play.google.com/store/apps/details?id=com.emaid.elitemaids",
   "ios": "https://apps.apple.com/us/app/elitemaids/id1515735490",
   "iosId": "1515735490",
   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/51/c4/13/51c41339-f8fc-0366-916f-bd12eedd1577/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
@@ -101,6 +102,7 @@ var APPS={
    "Work progress tracking",
    "Driver payment collection"
   ],
+  "play": "https://play.google.com/store/apps/details?id=com.azinova.emaidcrewapp",
   "ios": "https://apps.apple.com/us/app/emaid-crew/id1588350638",
   "iosId": "1588350638",
   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/b5/c2/7fb5c28f-09b4-37fb-ee56-d6aa7c2586ec/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
